@@ -12,6 +12,7 @@ const today = new Intl.DateTimeFormat("en-CA", {timeZone: "Europe/Istanbul"}).fo
 const want = process.env.COLUMN_NO;
 const H = {Authorization: `Token ${KEY}`, "Content-Type": "application/json", "X-Buttondown-Live-Dangerously": "true"};
 const prev = await (await fetch("https://api.buttondown.com/v1/emails?page_size=100", {headers: H})).json();
+for (const e of (prev.results || []).filter(e => e.status !== "sent")) console.log("queue:", e.status, e.publish_date, e.subject);
 const subj = c => `${c.t} · Haftalık Yazı ${c.n}`;
 const bodyOf = c => { const url = `https://uluslaraisik.org/yazi/${c.n}`; return [
   `![${c.t}](https://uluslaraisik.org/yazi/${c.n}.jpg)`, "",
@@ -26,7 +27,7 @@ if (!want && process.env.DRAFT !== "1") {
     if ((prev.results || []).some(e => e.subject === subj(f))) continue;
     const rs = await fetch("https://api.buttondown.com/v1/emails", {method: "POST", headers: H,
       body: JSON.stringify({subject: subj(f), body: bodyOf(f), status: "scheduled", publish_date: `${iso(f)}T08:00:00+03:00`})});
-    console.log("schedule", f.n, iso(f), rs.status, (await rs.text()).slice(0, 160));
+    const jt = await rs.json().catch(() => ({})); console.log("schedule", f.n, iso(f), rs.status, jt.status, jt.publish_date, rs.ok ? "" : JSON.stringify(jt).slice(0, 300));
     if (!rs.ok) process.exitCode = 1;
   }
 }
