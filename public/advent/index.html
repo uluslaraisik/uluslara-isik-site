@@ -323,7 +323,7 @@ async function makeCard(d,text){
   let g=x.createLinearGradient(0,0,0,skyH);g.addColorStop(0,"rgba(5,8,24,.35)");g.addColorStop(.5,"rgba(5,8,24,0)");g.addColorStop(1,`rgba(255,170,90,${.05+.35*b})`);x.fillStyle=g;x.fillRect(0,0,W,skyH);
   if(di>=26){const SX=W*.72,SY=st?230:200,sg=x.createRadialGradient(SX,SY,0,SX,SY,130);sg.addColorStop(0,"rgba(255,248,230,1)");sg.addColorStop(.2,"rgba(255,214,140,.45)");sg.addColorStop(1,"rgba(255,196,107,0)");x.fillStyle=sg;x.beginPath();x.arc(SX,SY,130,0,6.28);x.fill();x.fillStyle="#FFF8E6";star4(x,SX,SY,52,5)}
   // brand + day on the sky
-  x.textAlign="left";x.fillStyle="#FFFFFF";x.font='700 64px "Bricolage Grotesque", sans-serif';x.fillText("Işık Işık",72,st?150:118);
+  x.textAlign="left";x.fillStyle="#FFFFFF";x.font='700 64px "Bricolage Grotesque", sans-serif';{const ty=st?150:118,w1=x.measureText("Işık ").width;x.fillText("Işık ",72,ty);x.fillStyle="#FFC46B";x.shadowColor="rgba(255,196,107,.55)";x.shadowBlur=22;x.fillText("Işık",72+w1,ty);x.shadowBlur=0}
   x.fillStyle="rgba(255,255,255,.82)";x.font="600 26px Inter, sans-serif";if(st)x.fillText(`ADVENT 2026  ·  ${di+1}. GÜN`.split("").join(" ").replace(/ {3}/g,"  "),74,200);else{x.fillText("A D V E N T   2 0 2 6",74,160);x.fillText(`${di+1}. G Ü N`,74,198)}
   // advent wreath candles (lit = week)
   const lit=Math.min(d.w,4),cx0=st?72:72,cy=st?skyH-70:H-70;
