@@ -109,8 +109,10 @@ export default {
         headers: { "content-type": "application/json", accept: "application/json", origin: u.origin, referer: u.origin + "/" },
         body: JSON.stringify({ _captcha: "false", _template: "table", ...data }),
       });
-      const j = await r.json().catch(() => ({}));
-      return json({ ok: r.ok && String(j.success) !== "false" }, r.ok && String(j.success) !== "false" ? 200 : 502);
+      const raw = await r.text();
+      let j = {}; try { j = JSON.parse(raw); } catch {}
+      const ok = r.ok && String(j.success) !== "false";
+      return json(ok ? { ok } : { ok, s: r.status, m: String(j.message || raw).slice(0, 300) }, ok ? 200 : 502);
     }
     if (u.pathname.startsWith("/api/")) {
       try { return await api(req, env, u); } catch (e) { return json({ err: "server" }, 500); }
