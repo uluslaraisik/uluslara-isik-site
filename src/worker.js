@@ -97,6 +97,18 @@ export default {
     if (u.pathname.startsWith("/api/")) {
       try { return await api(req, env, u); } catch (e) { return json({ err: "server" }, 500); }
     }
+    const y = u.pathname.match(/^\/yazi\/(\d+)(\.html|\.jpg)?\/?$/);
+    if (y) {
+      // Weekly columns are written ahead. Their share pages stay closed until the publish day (Turkey time).
+      const page = await env.ASSETS.fetch(new Request(new URL(`/yazi/${y[1]}`, u), { method: "GET" }));
+      if (page.ok) {
+        const pub = ((await page.text()).match(/<meta name="pub" content="(\d{4}-\d{2}-\d{2})">/) || [])[1];
+        if (pub && pub > todayIstanbul()) {
+          const nf = await env.ASSETS.fetch(new Request(new URL("/404", u), { method: "GET" }));
+          return new Response(nf.body, { status: 404, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
+        }
+      }
+    }
     return env.ASSETS.fetch(req);
   },
 };
