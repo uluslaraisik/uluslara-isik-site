@@ -1663,7 +1663,9 @@ document.querySelectorAll("form.nlf").forEach(f=>f.addEventListener("submit",asy
   await fetch("https://buttondown.com/api/emails/embed-subscribe/uluslaraisik",{method:"POST",mode:"no-cors",body});
   f.querySelector(".ok").hidden=false;f.reset()}catch(x){alert(lang==="tr"?"Gönderilemedi, lütfen tekrar deneyin.":"Could not send, please try again.")}
  btn.disabled=false}));
-async function sendMail(data){const r=await fetch("/api/iletisim",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error("fail")}
+/* inbox address is assembled at runtime so simple address harvesters do not find it in the page */
+const MAILTO=()=>["https://formsubmit.co/ajax/",["moc.liamg","kisiaralsulu"].map(s=>[...s].reverse().join("")).reverse().join("@")].join("");
+async function sendMail(data){const r=await fetch(MAILTO(),{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_captcha:"false",_template:"table",...data})});const j=await r.json().catch(()=>({}));if(!r.ok||j.success==="false")throw new Error("fail")}
 $("#prayer").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,btn=f.querySelector("button[type=submit]");
  if($("#fHp").value)return;
  btn.disabled=true;$("#errMsg").hidden=true;

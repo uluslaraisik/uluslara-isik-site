@@ -34,7 +34,6 @@ async function db(env) {
 }
 const sameOrigin = (req, u) => { const o = req.headers.get("origin"); return !o || o === u.origin; };
 const body = async req => { try { const t = await req.text(); return t.length > 2000 ? null : JSON.parse(t); } catch { return null; } };
-const INBOX = ["uluslaraisik", "gmail.com"].join("@");
 const isId = v => Number.isInteger(v) && v > 0;
 
 async function api(req, env, u) {
@@ -95,25 +94,6 @@ async function api(req, env, u) {
 export default {
   async fetch(req, env) {
     const u = new URL(req.url);
-    if (u.pathname === "/api/iletisim") {
-      // Contact form: the site sends here, the worker forwards to FormSubmit, so the inbox address never appears in the page.
-      if (req.method !== "POST") return json({ err: "method" }, 405);
-      if (!sameOrigin(req, u)) return json({ err: "origin" }, 403);
-      const b = await body(req);
-      if (!b || typeof b !== "object") return json({ err: "body" }, 400);
-      const data = {};
-      for (const k of ["_subject", "Konu", "Ad", "Eposta", "Sadece pastörler", "Mesaj"]) data[k] = String(b[k] ?? "").slice(0, k === "Mesaj" ? 1500 : 200);
-      if (!data.Mesaj.trim()) return json({ err: "empty" }, 400);
-      const r = await fetch("https://formsubmit.co/ajax/" + INBOX, {
-        method: "POST",
-        headers: { "content-type": "application/json", accept: "application/json", origin: u.origin, referer: u.origin + "/" },
-        body: JSON.stringify({ _captcha: "false", _template: "table", ...data }),
-      });
-      const raw = await r.text();
-      let j = {}; try { j = JSON.parse(raw); } catch {}
-      const ok = r.ok && String(j.success) !== "false";
-      return json(ok ? { ok } : { ok, s: r.status, m: String(j.message || raw).slice(0, 300) }, ok ? 200 : 502);
-    }
     if (u.pathname.startsWith("/api/")) {
       try { return await api(req, env, u); } catch (e) { return json({ err: "server" }, 500); }
     }
