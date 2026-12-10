@@ -1,0 +1,11 @@
+# HTML pages: "no-transform" keeps Cloudflare from injecting its analytics beacon (minimal visitor tracking).
+/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/advent/*
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/yazi/*
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/404.html
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
