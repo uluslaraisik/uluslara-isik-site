@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lütuf Üzerine Lütuf · Antalya Uluslara Işık Kilisesi</title>
+<meta name="description" content="Her gün bir şükür, gökte bir ışık. Bugün Tanrı'ya neden teşekkür ediyorsun? İsimsiz bir cümle yaz, gökyüzünde küçük bir ışık olsun.">
+<meta property="og:title" content="Lütuf Üzerine Lütuf">
+<meta property="og:description" content="Her gün bir şükür, gökte bir ışık.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://uluslaraisik.org/sukur/">
+<meta property="og:image" content="https://uluslaraisik.org/sukur/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B1230">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/katilim/stil.css">
+<style>
+.dawn{position:relative;min-height:100svh;overflow:hidden;background:#0B1230 url(/img/adv-sky-tall.jpg) center 30%/cover;display:flex;flex-direction:column;justify-content:flex-end}
+@media(min-width:820px){.dawn{background-image:url(/img/adv-sky-wide.jpg)}}
+.dawn::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,34,.62) 0%,rgba(30,30,80,.18) 35%,rgba(214,120,92,.38) 66%,rgba(242,180,138,.55) 82%,rgba(28,18,34,.96) 100%)}
+.dawn canvas{position:absolute;inset:0;width:100%;height:100%}
+.dawn .in{position:relative;padding-top:min(30vh,240px);padding-bottom:34px}
+.vs{font:italic 400 clamp(20px,2.6vw,24px)/1.45 var(--fs);color:#F7EBDD;margin:18px 0 0;max-width:30em}
+.vs small{display:block;font:500 12px var(--fb);color:var(--gd);margin-top:6px;font-style:normal;opacity:.9}
+.cnt{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;font-size:14px;color:#F7EBDD}
+.cnt b{font:italic 600 26px var(--fs);color:var(--gd);margin-right:4px;font-variant-numeric:tabular-nums}
+.card{margin-top:26px}
+.after{text-align:center;padding:10px 0 4px}
+.after p{font:italic 500 30px/1.25 var(--fs);margin:0 0 6px}
+.after .small{margin:0 0 16px}
+.flight{position:fixed;z-index:35;width:14px;height:14px;border-radius:50%;background:#FFF2D6;box-shadow:0 0 18px 8px rgba(255,196,107,.6);pointer-events:none;transition:transform 2.6s cubic-bezier(.3,.1,.2,1),opacity 2.6s}
+.tip{position:absolute;z-index:4;max-width:min(80vw,320px);background:rgba(251,243,230,.95);color:#2A1E2E;border-radius:14px;padding:10px 14px;font:italic 500 19px/1.35 var(--fs);box-shadow:0 10px 30px rgba(0,0,0,.35);transform:translate(-50%,calc(-100% - 14px));pointer-events:none}
+.tip[hidden]{display:none}
+.wall{position:relative;padding:46px 0 20px}
+.wall h2{font:italic 500 38px/1.1 var(--fs);margin:0 0 6px}
+.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:14px;margin:22px 0 10px}
+.notes figure{margin:0;background:var(--wax);color:#2A1E2E;border-radius:14px;padding:16px 16px 12px;font:italic 500 21px/1.35 var(--fs);box-shadow:0 10px 24px rgba(0,0,0,.35);transform:rotate(var(--r));transition:transform .3s;overflow-wrap:anywhere}
+.notes figure:hover{transform:rotate(0) translateY(-3px)}
+.notes figure.mine{outline:2px dashed var(--gd);outline-offset:3px}
+.notes figcaption{font:500 12px var(--fb);color:#8C7A80;margin-top:8px;font-style:normal}
+.empty{font:italic 500 22px var(--fs);color:var(--mut)}
+.how{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:28px;color:var(--mut);font-size:14px}
+.how span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gd);margin:0 8px 2px 0}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+@media(prefers-reduced-motion:reduce){.flight{transition:none}.notes figure{transform:none}}
+</style>
+</head>
+<body>
+<header class="top"><a href="/"><img src="/icon-192.png" alt="">Uluslara Işık</a><a class="other" href="/yol/">Yolumdaki Işık</a></header>
+<main>
+  <section class="dawn" aria-labelledby="t1">
+    <canvas id="sky" aria-hidden="true"></canvas><div class="grain"></div>
+    <div class="tip" id="tip" hidden></div>
+    <div class="in wrap">
+      <p class="ey">Her gün bir şükür, gökte bir ışık</p>
+      <h1 class="t" id="t1">Lütuf Üzerine Lütuf</h1>
+      <p class="vs" id="vs"></p>
+      <div class="cnt" aria-live="polite"><span><b id="nT">0</b>bugün</span><span><b id="nW">0</b>bu hafta</span><span><b id="nA">0</b>ışık yandı</span></div>
+      <form class="card" id="f" novalidate>
+        <div id="write">
+          <label class="lb" for="ta">Bugün hangi lütuf için şükrediyorsun?</label>
+          <textarea id="ta" maxlength="90" rows="3" placeholder="Rabbim, bu sabah…"></textarea>
+          <div class="hp" aria-hidden="true"><label>Web sitesi <input id="hp" tabindex="-1" autocomplete="off"></label></div>
+          <div class="row"><span class="small"><span id="cc">0</span>/90 · İsim yok · Kısa bir kontrolden sonra herkes görür</span><button class="btn" id="go">Işığımı yak</button></div>
+          <div class="err" id="err" role="alert"></div>
+        </div>
+        <div class="after" id="after" role="status" hidden>
+          <p>Işığın göğe yükseldi.</p>
+          <div class="small">Şimdilik yalnız sen görüyorsun; onaylanınca herkesin göğünde yanacak. Yarın yeni bir şükürle yine gel.</div>
+          <button type="button" class="ghost" id="shMine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v13M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>Şükrümü paylaş</button>
+        </div>
+        <div id="soon" hidden><p class="closed">26 Aralık'ta açılıyor.</p><div class="small">Noel'den sonraki gün ilk ışıkları birlikte yakalım.</div></div>
+      </form>
+    </div>
+  </section>
+  <section class="wall"><div class="grain"></div>
+    <div class="wrap" style="position:relative">
+      <h2>Şükredenler</h2>
+      <div class="notes" id="notes"></div>
+      <div class="acts"><button type="button" class="ghost" id="more" hidden>Daha fazla</button>
+      <button type="button" class="ghost" id="shPage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v13M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>Günün sözünü paylaş</button></div>
+      <div class="how"><span>Günde bir cümle, en fazla 90 harf</span><span>Ad, e-posta, konum saklanmaz</span><span>Her cümle okunduktan sonra yayınlanır</span></div>
+    </div>
+  </section>
+</main>
+<footer class="foot">Antalya Uluslara Işık Kilisesi · <a href="/">uluslaraisik.org</a></footer>
+<script src="/katilim/veri.js"></script>
+<script src="/katilim/paylas.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const START="2026-12-26",LINK="https://uluslaraisik.org/sukur/",TITLE="Lütuf Üzerine Lütuf";
+const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Istanbul"}).format(new Date());
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const tr=n=>Number(n||0).toLocaleString("tr-TR");
+/* verse of the day */
+const V=window.KATILIM.sukur,dn=Math.floor(Date.parse(today+"T00:00:00Z")/864e5),verse=V[dn%V.length];
+$("#vs").textContent="“"+verse[0]+"”";$("#vs").insertAdjacentHTML("beforeend",`<small></small>`);$("#vs small").textContent=verse[1]+" · TCL02";
+
+/* sky: one light per approved thanks (position from its id), plus mine */
+const cv=$("#sky"),cx=cv.getContext("2d");let W=0,H=0,L=[],mine=[];
+const pos=id=>{let s=(id*2654435761)%2147483647||1;const r=()=>(s=(s*16807)%2147483647)/2147483647;return{x:.04+r()*.92,y:.06+Math.pow(r(),1.25)*.58,s:.8+r()*1.6,p:r()*6.3,w:.4+r()}};
+function size(){const d=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;if(!W)return;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)}
+const ro=new ResizeObserver(size);ro.observe(cv);
+function dot(x,y,s,a,big){const R=s*(big?9:6),g=cx.createRadialGradient(x,y,0,x,y,R);g.addColorStop(0,`rgba(255,214,150,${.5*a})`);g.addColorStop(1,"rgba(255,214,150,0)");cx.fillStyle=g;cx.beginPath();cx.arc(x,y,R,0,7);cx.fill();cx.fillStyle=`rgba(255,246,226,${a})`;cx.beginPath();cx.arc(x,y,s,0,7);cx.fill()}
+let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);
+function frame(t){if(W&&vis){cx.clearRect(0,0,W,H);for(const l of L)dot(l.x*W,l.y*H,l.s,still?.8:Math.max(.15,.55+.4*Math.sin(t/1100*l.w+l.p)),false);for(const m of mine)if(m.on)dot(m.x*W,m.y*H,3.2,.8+.2*Math.sin(t/600),true)}if(!still)requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+/* tap a light to read it */
+let tipT;cv.parentElement.addEventListener("click",e=>{if(e.target.closest("form"))return;const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let best=null,bd=28*28;
+ for(const l of L.concat(mine.filter(m=>m.on))){const dx=l.x*W-x,dy=l.y*H-y,d=dx*dx+dy*dy;if(d<bd){bd=d;best=l}}
+ const tip=$("#tip");if(!best){tip.hidden=true;return}tip.textContent=best.t;tip.style.left=Math.min(Math.max(best.x*W,150),W-150)+"px";tip.style.top=best.y*H+"px";tip.hidden=false;clearTimeout(tipT);tipT=setTimeout(()=>tip.hidden=true,5000)});
+
+/* my entries (kept only in this browser) */
+let my=ls.get("luf-mine",[]).filter(m=>m&&m.d&&m.d>=new Date(Date.now()-14*864e5).toISOString().slice(0,10));
+function placeMine(){mine=my.map(m=>Object.assign(pos(m.id||m.k),{t:m.t,on:true}))}
+placeMine();
+const ROT=[-1.6,1.2,-.6,1.8,-1.2,.8,-1.9,1.4];
+const when=d=>d===today?"bugün":(Date.parse(today)-Date.parse(d))/864e5===1?"dün":new Date(d+"T12:00:00Z").toLocaleDateString("tr-TR",{day:"numeric",month:"long"});
+let all=[],shown=24;
+function drawNotes(){const pub=new Set(all.map(a=>a[0]));const pend=my.filter(m=>!pub.has(m.id));
+ const h=pend.map(m=>`<figure class="mine" style="--r:0deg"></figure>`).join("")+all.slice(0,shown).map((a,i)=>`<figure style="--r:${ROT[i%8]}deg"></figure>`).join("");
+ const box=$("#notes");box.innerHTML=h||'<p class="empty">İlk ışığı sen yak.</p>';
+ const figs=box.querySelectorAll("figure");let i=0;
+ for(const m of pend){figs[i].textContent=m.t;figs[i].insertAdjacentHTML("beforeend","<figcaption>senin ışığın · onay bekliyor</figcaption>");i++}
+ for(const a of all.slice(0,shown)){figs[i].textContent=a[2];const c=document.createElement("figcaption");c.textContent=when(a[1]);figs[i].appendChild(c);i++}
+ $("#more").hidden=all.length<=shown}
+$("#more").addEventListener("click",()=>{shown+=24;drawNotes()});
+async function pull(){try{const r=await fetch("/api/sukur");if(!r.ok)return;const j=await r.json();all=j.s||[];
+ $("#nT").textContent=tr(j.today);$("#nW").textContent=tr(j.week);$("#nA").textContent=tr(j.all);
+ L=all.slice(0,400).map(a=>Object.assign(pos(a[0]),{t:a[2]}));drawNotes();if(still)frame(0)}catch(e){}}
+pull();setInterval(()=>{if(!document.hidden)pull()},90000);
+
+/* write */
+const t0=Date.now(),ta=$("#ta");
+const wrote=my.some(m=>m.d===today);
+if(today<START&&!/[?&]onizleme=1/.test(location.search)){$("#write").hidden=true;$("#soon").hidden=false}
+else if(wrote){$("#write").hidden=true;$("#after").hidden=false}
+ta.addEventListener("input",()=>$("#cc").textContent=ta.value.length);
+$("#f").addEventListener("submit",async e=>{e.preventDefault();const t=ta.value.trim().replace(/\s+/g," ");$("#err").textContent="";
+ if(t.length<3){$("#err").textContent="Bir cümle yaz.";return}
+ $("#go").disabled=true;
+ try{const r=await fetch("/api/sukur",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({t,hp:$("#hp").value,ms:Date.now()-t0})});const j=await r.json().catch(()=>({}));
+  if(!r.ok){$("#err").textContent=j.err||"Bir sorun oldu. Biraz sonra tekrar dene.";$("#go").disabled=false;return}
+  const m={id:j.id||Date.now(),t,d:today};my.unshift(m);ls.set("luf-mine",my.slice(0,30));
+  const p=Object.assign(pos(m.id),{t,on:false});mine.unshift(p);
+  const b=$("#go").getBoundingClientRect(),c=cv.getBoundingClientRect(),f=document.createElement("div");f.className="flight";f.style.left=(b.left+b.width/2-7)+"px";f.style.top=(b.top-7)+"px";document.body.appendChild(f);
+  const dx=c.left+p.x*W-(b.left+b.width/2),dy=c.top+p.y*H-b.top;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.transform=`translate(${dx}px,${dy}px) scale(.5)`;f.style.opacity=".2"}));
+  setTimeout(()=>{f.remove();p.on=true;if(still)frame(0)},still?0:2600);
+  $("#write").hidden=true;$("#after").hidden=false;drawNotes()}
+ catch(err){$("#err").textContent="Bağlantı kurulamadı. Biraz sonra tekrar dene.";$("#go").disabled=false}});
+
+/* share */
+$("#shMine").addEventListener("click",()=>{const m=my[0];if(!m)return;Paylas.open({theme:"dawn",title:TITLE,eyebrow:"Bugün şükrediyorum",main:m.t,link:LINK,text:"Bugün şükrediyorum: “"+m.t+"” · "+TITLE})});
+$("#shPage").addEventListener("click",()=>Paylas.open({theme:"dawn",title:TITLE,main:verse[0],ref:verse[1]+" · TCL02",link:LINK,text:TITLE+" · Her gün bir şükür, gökte bir ışık."}));
+}
+</script>
+</body>
+</html>

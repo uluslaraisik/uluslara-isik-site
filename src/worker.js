@@ -1,3 +1,5 @@
+import { katilim } from "./katilim.js";
+
 // Işık Işık (Advent 2026): anonymous one-line responses.
 // Stores only: day, text, amin count, hidden flag, a random edit key, created time. No names, no IPs.
 const FIRST = "2026-11-29", LAST = "2026-12-25", MAXLEN = 90, DAILY_CAP = 3000;
@@ -94,6 +96,9 @@ async function api(req, env, u) {
 export default {
   async fetch(req, env) {
     const u = new URL(req.url);
+    if (/^\/api\/(sukur|yol|katilim)(\/|$)/.test(u.pathname)) {
+      try { return await katilim(req, env, u); } catch (e) { return json({ err: "server" }, 500); }
+    }
     if (u.pathname.startsWith("/api/")) {
       try { return await api(req, env, u); } catch (e) { return json({ err: "server" }, 500); }
     }

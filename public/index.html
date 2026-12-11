@@ -543,6 +543,7 @@ footer img{width:40px}
 <style>
 /* Advent 2026 (Işık Işık): shown automatically 29 Nov - 25 Dec, Istanbul time. Remove this block, #adventBar and #adventLink after the season. */
 .advent-bar[hidden],#adventLink[hidden]{display:none!important}
+#sukurLink[hidden],#yolLink[hidden]{display:none!important}
 .advent-bar{display:block;text-decoration:none;color:#EEF1FA;background:
  radial-gradient(1.5px 1.5px at 6% 30%,#DCE9FF 50%,transparent 51%),radial-gradient(1px 1px at 17% 72%,#DCE9FF 50%,transparent 51%),
  radial-gradient(1.5px 1.5px at 31% 22%,#FFE3A6 50%,transparent 51%),radial-gradient(1px 1px at 46% 80%,#DCE9FF 50%,transparent 51%),
@@ -808,6 +809,8 @@ footer .proto,.f-bot .proto{color:#B3BBD3;opacity:1}
     <nav class="links" id="links">
       <a href="#top" class="m-only"><span data-l="tr">Ana sayfa</span><span data-l="en">Home</span></a>
       <a href="/advent/" id="adventLink" hidden>Işık Işık</a>
+      <a href="/sukur/" id="sukurLink" hidden>Lütuf Üzerine Lütuf</a>
+      <a href="/yol/" id="yolLink" hidden>Yolumdaki Işık</a>
       <a href="#ibadet"><span data-l="tr">İbadet ve Konum</span><span data-l="en">Worship &amp; Location</span></a>
       <a href="#calisma"><span data-l="tr">Kutsal Kitap Çalışması</span><span data-l="en">Bible Study</span></a>
       <a href="#sorular"><span data-l="tr">Sorular</span><span data-l="en">Questions</span></a>
@@ -1767,6 +1770,9 @@ setLang(saved);
 /* Advent 2026 switch: menu item 29 Nov - 31 Dec (Istanbul time). ?advent=1 previews it. */
 (function(){try{var d=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Istanbul"}).format(new Date()),pv=/[?&]advent=1/.test(location.search);
 if(pv||(d>="2026-11-29"&&d<="2026-12-31"))document.getElementById("adventLink").hidden=false}catch(e){}})();
+/* Lütuf Üzerine Lütuf (from 26 Dec) and Yolumdaki Işık (from 28 Dec) menu items. ?katilim=1 previews them. */
+(function(){try{var d=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Istanbul"}).format(new Date()),pv=/[?&]katilim=1/.test(location.search);
+if(pv||d>="2026-12-26")document.getElementById("sukurLink").hidden=false;if(pv||d>="2026-12-28")document.getElementById("yolLink").hidden=false}catch(e){}})();
 </script>
 <script>
 /* Home deck: swipe (touch), arrows + keyboard (PC), dots. No auto-advance. Advent card moves to 2nd place 29 Nov - 25 Dec and disappears after 31 Dec (Istanbul time); ?advent=1 previews. */

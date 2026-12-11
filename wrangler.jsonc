@@ -5,5 +5,10 @@
   "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*", "/yazi/*"], "not_found_handling": "404-page" },
   // Işık Işık (Advent): anonymous one-line responses. No database_id on purpose:
   // wrangler creates the database on first deploy and keeps using it afterwards.
-  "d1_databases": [{ "binding": "DB", "database_name": "isik-isik" }]
+  "d1_databases": [{ "binding": "DB", "database_name": "isik-isik" }],
+  // Lütuf Üzerine Lütuf / Yolumdaki Işık: short-lived abuse limits (per visitor, nothing stored).
+  "ratelimits": [
+    { "name": "RL_POST", "namespace_id": "2701", "simple": { "limit": 4, "period": 60 } },
+    { "name": "RL_MUM", "namespace_id": "2702", "simple": { "limit": 40, "period": 60 } }
+  ]
 }
