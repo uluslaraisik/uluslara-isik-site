@@ -1,4 +1,5 @@
 User-agent: *
 Disallow: /advent/yonetim.html
+Disallow: /katilim/yonetim.html
 
 Sitemap: https://uluslaraisik.org/sitemap.xml
